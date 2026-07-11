@@ -36,6 +36,24 @@ cat report.txt | python -m ioc_extractor -
   e3b0c4...b855
 ```
 
+## 동작 원리
+
+```
+원시 텍스트
+   │  refang (hxxp→http, [.]→.)
+   ▼
+종류별 순차 추출 (앞 종류 제거 → 중복 방지)
+   cve → sha256 → sha1 → md5 → email → url → ipv4 → domain
+   ▼
+정렬·중복제거된 IOC dict  (+선택적 defang 출력)
+```
+
+## 설계 노트 & 한계
+
+- **순차 제거로 중복 방지**: URL·이메일에 포함된 호스트가 도메인으로 이중 집계되지 않도록 매칭 후 제거한다.
+- **IP octet 검증**: `999.1.1.1` 같은 잘못된 IP는 제외한다.
+- **한계**: 화이트리스트가 없어 정상 도메인도 추출될 수 있다(오탐). IPv6·레지스트리 키는 미지원.
+
 ## 구조
 ```
 src/ioc_extractor/
