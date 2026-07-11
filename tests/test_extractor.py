@@ -44,6 +44,13 @@ class ExtractTests(unittest.TestCase):
         self.assertTrue(any("only-in-url.example" in u for u in iocs["url"]))
         self.assertNotIn("only-in-url.example", iocs["domain"])
 
+    def test_filename_not_treated_as_domain(self):
+        # 실데이터(CISA 권고문)에서 발견된 오탐: 파일명(.exe 등)을 도메인으로 오인
+        iocs = extract("dropper AnyDesk.exe and beacon.dll from evil.example")
+        self.assertNotIn("AnyDesk.exe", iocs["domain"])
+        self.assertNotIn("beacon.dll", iocs["domain"])
+        self.assertIn("evil.example", iocs["domain"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

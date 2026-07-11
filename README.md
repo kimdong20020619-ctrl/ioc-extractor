@@ -36,6 +36,24 @@ cat report.txt | python -m ioc_extractor -
   e3b0c4...b855
 ```
 
+## 실제 데이터 검증 (CISA 권고문)
+
+공개 위협 리포트 **CISA AA25-203A — #StopRansomware: Interlock**(랜섬웨어)에 실제로 돌린 결과:
+
+| 종류 | 추출 수 |
+|------|:---:|
+| SHA256 | 35 |
+| SHA1 | 3 |
+| URL | 9 |
+| email | 4 |
+| domain | 12 |
+
+- 실제 Interlock 랜섬웨어 해시 **SHA256 35개·SHA1 3개**를 정확히 추출.
+- **실데이터 테스트로 개선한 점**: 초기엔 `AnyDesk.exe`·`FortiClient.exe` 같은 **파일명이 도메인으로 오탐**(45건)됐다. 실행 확장자(`.exe`/`.dll` 등)를 도메인에서 제외하는 필터를 추가해 12건으로 정리했다(합성 테스트로는 못 잡은 결함을 실데이터가 드러낸 사례).
+- 출처: <https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a>
+
+> 재현: 권고문 페이지를 텍스트로 저장한 뒤 `python -m ioc_extractor <파일>`.
+
 ## 동작 원리
 
 ```

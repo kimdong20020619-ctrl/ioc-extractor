@@ -29,6 +29,13 @@ _PATTERNS = [
 _IPV4 = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 _DOMAIN = re.compile(r"\b(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}\b")
 
+# 도메인처럼 보이지만 실제로는 파일명인 확장자(예: AnyDesk.exe) — 오탐 제거용.
+# .com 등 실제 TLD와 겹치지 않는 실행/바이너리 확장자만 포함한다.
+_FILE_EXT = {
+    "exe", "dll", "dat", "bin", "sys", "bat", "cmd", "ps1", "psm1", "vbs",
+    "vbe", "scr", "lnk", "msi", "tmp", "dmp", "iso", "jar", "hta", "cpl", "ocx",
+}
+
 
 def refang(text):
     """defang된 텍스트를 정상 표기로 복원."""
@@ -55,7 +62,10 @@ def extract(raw, do_refang=True):
     iocs["ipv4"] = ips
     for ip in ips:
         text = text.replace(ip, " ")
-    iocs["domain"] = sorted(set(_DOMAIN.findall(text)))
+    iocs["domain"] = sorted({
+        d for d in _DOMAIN.findall(text)
+        if d.rsplit(".", 1)[-1].lower() not in _FILE_EXT
+    })
     return iocs
 
 
