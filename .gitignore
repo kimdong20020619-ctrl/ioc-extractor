@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+# 실제 인텔/로그(민감)는 커밋 금지
+*.local.txt
+intel/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

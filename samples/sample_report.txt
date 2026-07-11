@@ -1,0 +1,10 @@
+위협 인텔 리포트 (합성 예시 — 실제 악성 아님)
+
+공격자는 hxxp://malicious[.]example[.]com/payload 에서 페이로드를 내려받았다.
+C2 서버 IP: 203.0.113.66, 보조 C2: 198[.]51[.]100[.]23
+드롭된 악성코드 해시:
+  SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  MD5:    d41d8cd98f00b204e9800998ecf8427e
+피싱 발신: attacker@evil[.]example
+악용 취약점: CVE-2026-12345
+추가 관측 도메인: bad-domain.example
